@@ -239,16 +239,19 @@ function buildCalculator(ctx: WorldCtx, x: number, z: number, rotY: number) {
 
 export function buildProjects(ctx: WorldCtx) {
   const { x, z } = ZONES.projects;
-  // Front row: the first three projects; back row (further north, with a
-  // lane to drive along between the rows): the rest.
+  // Three rows running north, each narrower than the keepout around the zone
+  // so no board overlaps the Food Estate to the east: front (3), middle (2),
+  // back (4). Lanes between rows to drive along.
   const spots = [
-    { dx: -10, dz: 0, rot: 0.22 },
+    { dx: -10, dz: 0, rot: 0.2 },
     { dx: 0, dz: -2, rot: 0 },
-    { dx: 10, dz: 0, rot: -0.22 },
-    { dx: -16.5, dz: -14, rot: 0.16 },
-    { dx: -5.5, dz: -15.5, rot: 0.05 },
-    { dx: 5.5, dz: -15.5, rot: -0.05 },
-    { dx: 16.5, dz: -14, rot: -0.16 },
+    { dx: 10, dz: 0, rot: -0.2 },
+    { dx: -8, dz: -8, rot: 0.14 },
+    { dx: 8, dz: -8, rot: -0.14 },
+    { dx: -16.5, dz: -16, rot: 0.16 },
+    { dx: -5.5, dz: -17.5, rot: 0.05 },
+    { dx: 5.5, dz: -17.5, rot: -0.05 },
+    { dx: 16.5, dz: -16, rot: -0.16 },
   ];
 
   C.projects.forEach((p, i) => {
@@ -455,6 +458,41 @@ function projectSculpture(ctx: WorldCtx, id: string, accent: string) {
       cap.rotation.y = e * 0.8;
       cap.rotation.z = Math.sin(e * 1.8) * 0.15;
     });
+  } else if (id === "invoice") {
+    // A document with a stamp, and a coin that bobs and spins beside it.
+    const d = doc(0.95, 1.25);
+    d.position.x = -0.35;
+    const stamp = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 10, 24), toonMaterial(accent));
+    stamp.position.set(0.1, -0.35, 0.12);
+    const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.1, 20), toonMaterial(PALETTE.gold));
+    coin.rotation.x = Math.PI / 2;
+    coin.position.set(0.95, 0.35, 0);
+    group.add(d, stamp, coin);
+    ctx.animated.push((e) => {
+      coin.position.y = 0.35 + Math.sin(e * 2) * 0.12;
+      coin.rotation.z = e * 1.2;
+    });
+    ctx.glowing.push(coin);
+  } else if (id === "infra") {
+    // A little server rack whose status lights blink.
+    const rack = new THREE.Group();
+    const dots: THREE.Mesh[] = [];
+    for (let i = 0; i < 3; i++) {
+      const unit = new THREE.Mesh(roundedSlab(1.4, 0.42, 0.7, 0.06), toonMaterial(i === 1 ? accent : PALETTE.ink));
+      unit.position.y = -0.6 + i * 0.5;
+      rack.add(unit);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), toonMaterial(PALETTE.emerald));
+      dot.position.set(0.55, -0.6 + i * 0.5, 0.4);
+      rack.add(dot);
+      dots.push(dot);
+    }
+    group.add(rack);
+    ctx.animated.push((e) => {
+      dots.forEach((dt, i) => {
+        dt.scale.setScalar(Math.sin(e * 3 + i * 1.7) > -0.2 ? 1 : 0.3);
+      });
+    });
+    ctx.glowing.push(...dots);
   } else {
     // PDF → spreadsheet grid.
     const d = doc(0.8, 1.05);

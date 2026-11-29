@@ -15,17 +15,52 @@ export const worldContent = {
     meta: { en: "Computer Science, Universitas Pamulang  |  Depok, Indonesia", id: "Teknik Informatika, Universitas Pamulang  |  Depok, Indonesia" } satisfies L10n,
   },
 
+  // Ordered heaviest / most involved first (front row = most visible) down to
+  // the simplest utilities.
   projects: [
     {
-      id: "coretax",
-      title: { en: "CoretAx Automation", id: "Otomasi CoretAx" },
+      id: "vegamshare",
+      title: { en: "VegamShare", id: "VegamShare" },
       description: {
-        en: "Auto-downloads documents from CoretAx, the Indonesian DGT tax system. Cuts repetitive manual tax work.",
-        id: "Unduh dokumen otomatis dari CoretAx, sistem pajak DJP. Memangkas kerja pajak manual yang berulang.",
+        en: "Private file sharing between Android and Windows over local Wi-Fi: no cloud, encrypted, resumable.",
+        id: "Berbagi file Android dan Windows lewat Wi-Fi lokal: tanpa internet, terenkripsi, bisa dilanjutkan.",
       },
-      tech: ["JavaScript", "Node.js", "Automation"],
-      url: "https://github.com/angga-syah/coretax",
-      accent: "#f5b301",
+      tech: ["Rust", "QUIC", "Android"],
+      url: "https://github.com/angga-syah/vegamshare",
+      accent: "#8b5cf6",
+    },
+    {
+      id: "invoice",
+      title: { en: "Invoice App", id: "Aplikasi Invoice" },
+      description: {
+        en: "Full-stack invoicing: Next.js front end, FastAPI + PostgreSQL back end - invoice creation, client management and reporting.",
+        id: "Invoicing full-stack: frontend Next.js, backend FastAPI + PostgreSQL - pembuatan invoice, manajemen klien, dan pelaporan.",
+      },
+      tech: ["Next.js", "FastAPI", "PostgreSQL"],
+      url: "https://github.com/angga-syah",
+      accent: "#f59e0b",
+    },
+    {
+      id: "infra",
+      title: { en: "Self-Hosted Infra", id: "Infra Self-Hosted" },
+      description: {
+        en: "Runs my apps on one Ubuntu box: Dockerized services behind nginx, exposed via Cloudflare Tunnel, automated rclone backups and Telegram health alerts.",
+        id: "Menjalankan aplikasi saya di satu server Ubuntu: service Docker di balik nginx, diekspos lewat Cloudflare Tunnel, backup otomatis rclone, dan notifikasi via Telegram.",
+      },
+      tech: ["Docker", "nginx", "Cloudflare", "Linux"],
+      url: "https://github.com/angga-syah",
+      accent: "#64748b",
+    },
+    {
+      id: "madrasah",
+      title: { en: "Madrasah Portal", id: "Portal Madrasah" },
+      description: {
+        en: "School portal: attendance, grades, printable report cards, career guidance and an alumni tracer study.",
+        id: "Portal sekolah: presensi, nilai, rapor siap cetak, bimbingan karier, dan tracer study alumni.",
+      },
+      tech: ["Next.js", "Supabase", "TypeScript"],
+      url: "https://github.com/angga-syah/kp",
+      accent: "#6366f1",
     },
     {
       id: "idx",
@@ -39,28 +74,6 @@ export const worldContent = {
       accent: "#38bdf8",
     },
     {
-      id: "bppu",
-      title: { en: "BPPU PDF -> Excel", id: "BPPU PDF -> Excel" },
-      description: {
-        en: "Extracts BPPU tax withholding PDFs into structured Excel spreadsheets.",
-        id: "Mengekstrak PDF bukti potong BPPU menjadi spreadsheet Excel terstruktur.",
-      },
-      tech: ["Python", "PDF Processing", "Excel"],
-      url: "https://github.com/angga-syah/Bukti-Pemotongan-Pemungutan-Unifikasi-bppu-pdf-to-excel-",
-      accent: "#10b981",
-    },
-    {
-      id: "vegamshare",
-      title: { en: "VegamShare", id: "VegamShare" },
-      description: {
-        en: "Private file sharing between Android and Windows over local Wi-Fi: no cloud, encrypted, resumable.",
-        id: "Berbagi file Android dan Windows lewat Wi-Fi lokal: tanpa internet, terenkripsi, bisa dilanjutkan.",
-      },
-      tech: ["Rust", "QUIC", "Android"],
-      url: "https://github.com/angga-syah/vegamshare",
-      accent: "#8b5cf6",
-    },
-    {
       id: "sembahyang",
       title: { en: "Sembahyang", id: "Sembahyang" },
       description: {
@@ -72,6 +85,28 @@ export const worldContent = {
       accent: "#14b8a6",
     },
     {
+      id: "coretax",
+      title: { en: "CoretAx Automation", id: "Otomasi CoretAx" },
+      description: {
+        en: "Auto-downloads documents from CoretAx, the Indonesian DGT tax system. Cuts repetitive manual tax work.",
+        id: "Unduh dokumen otomatis dari CoretAx, sistem pajak DJP. Memangkas kerja pajak manual yang berulang.",
+      },
+      tech: ["JavaScript", "Node.js", "Automation"],
+      url: "https://github.com/angga-syah/coretax",
+      accent: "#f5b301",
+    },
+    {
+      id: "bppu",
+      title: { en: "BPPU PDF -> Excel", id: "BPPU PDF -> Excel" },
+      description: {
+        en: "Extracts BPPU tax withholding PDFs into structured Excel spreadsheets.",
+        id: "Mengekstrak PDF bukti potong BPPU menjadi spreadsheet Excel terstruktur.",
+      },
+      tech: ["Python", "PDF Processing", "Excel"],
+      url: "https://github.com/angga-syah/Bukti-Pemotongan-Pemungutan-Unifikasi-bppu-pdf-to-excel-",
+      accent: "#10b981",
+    },
+    {
       id: "ytdl",
       title: { en: "YT Downloader", id: "YT Downloader" },
       description: {
@@ -81,17 +116,6 @@ export const worldContent = {
       tech: ["Python", "Flask", "yt-dlp"],
       url: "https://github.com/angga-syah/Youtube-Playlist-Mix-Download",
       accent: "#ef4444",
-    },
-    {
-      id: "madrasah",
-      title: { en: "Madrasah Portal", id: "Portal Madrasah" },
-      description: {
-        en: "School portal: attendance, grades, printable report cards, career guidance and an alumni tracer study.",
-        id: "Portal sekolah: presensi, nilai, rapor siap cetak, bimbingan karier, dan tracer study alumni.",
-      },
-      tech: ["Next.js", "Supabase", "TypeScript"],
-      url: "https://github.com/angga-syah/kp",
-      accent: "#6366f1",
     },
   ],
 

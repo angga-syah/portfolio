@@ -11,9 +11,9 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // Always start with 'id' — consistent between server and client, no hydration mismatch.
+  // Always start with 'en' — consistent between server and client, no hydration mismatch.
   // After mount we read localStorage (and fall back to env) to set the real preference.
-  const [language, setLanguageState] = useState<Language>('id');
+  const [language, setLanguageState] = useState<Language>('en');
 
   useEffect(() => {
     const saved = localStorage.getItem('language') as Language | null;
@@ -21,9 +21,9 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       setLanguageState(saved);
       return;
     }
-    // No saved preference — use env default
+    // No saved preference — allow env to force Indonesian if ever needed
     const envLang = process.env.NEXT_PUBLIC_DEFAULT_LANG;
-    if (envLang === 'en') setLanguageState('en');
+    if (envLang === 'id') setLanguageState('id');
   }, []);
 
   const setLanguage = (lang: Language) => {
