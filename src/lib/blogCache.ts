@@ -84,6 +84,20 @@ export async function getCachedSeriesPosts(series: string): Promise<BlogPost[]> 
   return posts;
 }
 
+/* ── Hapus SEMUA cache blog (list, tiap post, tiap seri) ──
+   Dipakai cache-warm, misalnya setelah konten diubah langsung lewat SQL.
+   Sengaja tidak menelan error: lebih baik gagal daripada lapor sukses dengan cache lama. */
+export async function invalidateAllBlogCache(): Promise<number> {
+  let cursor: string | number = 0;
+  let deleted = 0;
+  do {
+    const [next, keys]: [string | number, string[]] = await redis.scan(cursor, { match: 'blog:*', count: 100 });
+    if (keys.length) deleted += await redis.del(...keys);
+    cursor = next;
+  } while (String(cursor) !== '0');
+  return deleted;
+}
+
 /* ── Invalidate cache (dipanggil saat admin update/create/delete) ── */
 export async function invalidateBlogCache(slug?: string, series?: string) {
   try {
