@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server';
 import sql from '@/lib/db';
 
-export async function GET(request: Request) {
+// Dipanggil Vercel Cron (header Authorization: Bearer CRON_SECRET) setiap hari
+// agar project Supabase free tier tidak di-pause; ?key=PING_SECRET tetap didukung.
+function isAuthorized(request: Request): boolean {
+  const cronSecret = process.env.CRON_SECRET;
+  if (cronSecret && request.headers.get('authorization') === `Bearer ${cronSecret}`) {
+    return true;
+  }
+  const pingSecret = process.env.PING_SECRET;
   const key = new URL(request.url).searchParams.get('key');
-  if (key !== process.env.PING_SECRET) {
+  return Boolean(pingSecret) && key === pingSecret;
+}
+
+export async function GET(request: Request) {
+  if (!isAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
